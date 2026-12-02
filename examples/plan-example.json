@@ -1,0 +1,134 @@
+{
+  "actions": [
+    {
+      "action": "compact",
+      "est_tokens_recovered": 180,
+      "event_ids": [
+        "E011"
+      ],
+      "evidence": "2026-12-01T00:10:00Z checkout-0 upstream call failed attempt=1 status=500 timeout_ms=2500 trace=000000 | 2026-12-01T00:10:01Z checkout-0 upstream call failed at...",
+      "pattern": "OVERSIZED_EVENT",
+      "priority": 1,
+      "risk_note": "compact or summarize instead of carrying verbatim"
+    },
+    {
+      "action": "deduplicate",
+      "est_tokens_recovered": 126,
+      "event_ids": [
+        "E012",
+        "E015"
+      ],
+      "evidence": "Looking at the configuration and the recent logs, the checkout service is failing because the upstream timeout is set to 2500ms while the payments team raised t...",
+      "pattern": "NEAR_DUPLICATE",
+      "priority": 2,
+      "risk_note": "keep the newer copy unless the older is quoted"
+    },
+    {
+      "action": "clear",
+      "est_tokens_recovered": 40,
+      "event_ids": [
+        "E004",
+        "E008"
+      ],
+      "evidence": "service: checkout | replicas: 3 | timeout_ms: 2500 | retry: |   attempts: 2 |   backoff: 100ms | upstream: payments | feature_flags: |   new_parser: true |   ca...",
+      "pattern": "SUPERSEDED_RESULT",
+      "priority": 3,
+      "risk_note": "verify nothing later still quotes the old result"
+    },
+    {
+      "action": "deduplicate",
+      "est_tokens_recovered": 8,
+      "event_ids": [
+        "E003",
+        "E007"
+      ],
+      "evidence": "{\"path\": \"config/checkout.yaml\"}",
+      "pattern": "DUPLICATE_FETCH",
+      "priority": 4,
+      "risk_note": "confirm the re-fetches were not deliberate refreshes"
+    },
+    {
+      "action": "clear",
+      "est_tokens_recovered": 6180,
+      "event_ids": [
+        "E011"
+      ],
+      "evidence": "2026-12-01T00:10:00Z checkout-0 upstream call failed attempt=1 status=500 timeout_ms=2500 trace=000000 | 2026-12-01T00:10:01Z checkout-0 upstream call failed at...",
+      "pattern": "TOOL_RESULT_RETENTION",
+      "priority": 5,
+      "risk_note": "clearing is lossless only if the tool can be re-called"
+    },
+    {
+      "action": "deduplicate",
+      "est_tokens_recovered": 79,
+      "event_ids": [
+        "E016",
+        "E022"
+      ],
+      "evidence": "Status update on the checkout incident: we have identified the root cause as an upstream latency regression in the payments service that interacts badly with ou...",
+      "pattern": "VERBATIM_REINJECTION",
+      "priority": 6,
+      "risk_note": "reference one canonical copy instead of re-pasting"
+    },
+    {
+      "action": "clear",
+      "est_tokens_recovered": 40,
+      "event_ids": [
+        "E004"
+      ],
+      "evidence": "service: checkout | replicas: 3 | timeout_ms: 2500 | retry: |   attempts: 2 |   backoff: 100ms | upstream: payments | feature_flags: |   new_parser: true |   ca...",
+      "pattern": "TOOL_RESULT_RETENTION",
+      "priority": 7,
+      "risk_note": "clearing is lossless only if the tool can be re-called"
+    },
+    {
+      "action": "deduplicate",
+      "est_tokens_recovered": 40,
+      "event_ids": [
+        "E004",
+        "E008"
+      ],
+      "evidence": "service: checkout | replicas: 3 | timeout_ms: 2500 | retry: |   attempts: 2 |   backoff: 100ms | upstream: payments | feature_flags: |   new_parser: true |   ca...",
+      "pattern": "VERBATIM_REINJECTION",
+      "priority": 8,
+      "risk_note": "reference one canonical copy instead of re-pasting"
+    },
+    {
+      "action": "clear",
+      "est_tokens_recovered": 40,
+      "event_ids": [
+        "E008"
+      ],
+      "evidence": "service: checkout | replicas: 3 | timeout_ms: 2500 | retry: |   attempts: 2 |   backoff: 100ms | upstream: payments | feature_flags: |   new_parser: true |   ca...",
+      "pattern": "TOOL_RESULT_RETENTION",
+      "priority": 9,
+      "risk_note": "clearing is lossless only if the tool can be re-called"
+    },
+    {
+      "action": "clear",
+      "est_tokens_recovered": 14,
+      "event_ids": [
+        "E006"
+      ],
+      "evidence": "3:timeout_ms: 2500 | 17:# upstream timeouts reviewed in Q3",
+      "pattern": "TOOL_RESULT_RETENTION",
+      "priority": 10,
+      "risk_note": "clearing is lossless only if the tool can be re-called"
+    },
+    {
+      "action": "clear",
+      "est_tokens_recovered": 1,
+      "event_ids": [
+        "E014"
+      ],
+      "evidence": "240",
+      "pattern": "TOOL_RESULT_RETENTION",
+      "priority": 11,
+      "risk_note": "clearing is lossless only if the tool can be re-called"
+    }
+  ],
+  "advisory": "This plan is ADVISORY. ctxmeter never edits the transcript. A human or the executing agent must verify each action preserves live dependencies before applying any clearing, compaction, or deduplication. Savings estimates may overlap between actions; the total counts each event once at its best estimate.",
+  "schema": "ctxmeter/plan/1",
+  "session_tokens": 7491,
+  "total_est_recovered": 6701
+}
